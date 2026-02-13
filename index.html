@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Belong To Me 🖤</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,600&family=Crimson+Text:ital@1&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-glow: #ff003c;
+            --dark-red: #4e0000;
+        }
+
+        html, body { cursor: none; background: #000; scroll-behavior: smooth; }
+
+        /* Haunting Overlay */
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, transparent 10%, rgba(0,0,0,0.9) 70%, #000 100%);
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Blood Drip Effect */
+        .blood-drip {
+            position: absolute;
+            top: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-glow), transparent);
+            animation: drip 5s infinite ease-in;
+        }
+
+        @keyframes drip {
+            0% { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .cinzel { font-family: 'Cinzel', serif; }
+        .italic-serif { font-family: 'Crimson Text', serif; font-style: italic; }
+        
+        .glow-text-red {
+            text-shadow: 0 0 20px var(--primary-glow);
+            color: #fff;
+        }
+
+        .glass {
+            background: rgba(10, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid #600;
+        }
+
+        /* Pulsing Shadow */
+        .haunted-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 25vw;
+            color: rgba(255, 0, 60, 0.03);
+            z-index: -1;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .reveal-item:hover {
+            background: rgba(255, 0, 60, 0.1);
+            transform: scale(1.02);
+            border-left: 4px solid var(--primary-glow);
+        }
+
+        .photo-frame {
+            border: 1px solid #300;
+            filter: sepia(0.5) contrast(1.2) brightness(0.8);
+            transition: 0.8s;
+        }
+
+        .photo-frame:hover {
+            filter: sepia(0) contrast(1) brightness(1);
+            border-color: var(--primary-glow);
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { opacity: 0.2; }
+            95% { opacity: 1; }
+        }
+        .watching-eye {
+            animation: blink 4s infinite;
+        }
+    </style>
+</head>
+<body>
+<div class="vignette"></div>
+<div class="haunted-bg cinzel">MINE</div>
+<div id="blood-container"></div>
+
+<div id="lock" class="h-screen flex flex-col justify-center items-center text-center relative z-[110]">
+    <div class="mb-6 watching-eye text-red-900 text-2xl cinzel">I SEE YOU</div>
+    <h1 class="text-5xl md:text-8xl cinzel glow-text-red mb-2 tracking-tighter" data-aos="zoom-in">WHO OWNS YOU?</h1>
+    <p class="text-red-700 italic-serif text-xl mb-12">There is only one right answer.</p>
+    
+    <div class="glass p-12 rounded-none border-t-4 border-red-600">
+        <input id="pass" type="text" placeholder="Whose girl are you?" 
+               class="px-6 py-4 bg-transparent border-b-2 border-red-900 text-white focus:outline-none focus:border-red-600 text-center text-2xl mb-8 w-full placeholder:text-red-900">
+        <br>
+        <button onclick="unlock()" class="bg-red-950 text-white px-16 py-4 hover:bg-red-600 transition-all cinzel text-lg tracking-[0.3em]">
+            SUBMIT TO ME
+        </button>
+    </div>
+</div>
+
+<div id="content" class="hidden relative z-10">
+
+    <section class="h-screen flex flex-col justify-center items-center text-center px-6">
+        <h1 class="text-7xl md:text-9xl cinzel glow-text-red mb-6" data-aos="fade-down">TRAPPED.</h1>
+        <p id="typeText" class="text-2xl italic-serif text-red-200 h-24 max-w-2xl"></p>
+        <div class="absolute bottom-10 animate-pulse text-red-800">
+            <p class="cinzel text-xs tracking-widest">YOU CAN'T LEAVE NOW</p>
+            <span class="text-2xl">↓</span>
+        </div>
+    </section>
+
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 py-20">
+        <div class="glass p-12 max-w-4xl border-l-8 border-red-600" data-aos="fade-right">
+            <h2 class="text-4xl md:text-6xl cinzel text-red-600 mb-8 uppercase tracking-widest">You Are Everywhere</h2>
+            <p class="text-gray-300 text-2xl md:text-3xl leading-relaxed italic-serif">
+                "I don't just think about you. I see you when I close my eyes. I hear your voice in the quiet. You've taken over my mind, and I'm never letting you go back."
+            </p>
+        </div>
+    </section>
+
+    <section class="min-h-screen py-32 px-6 flex flex-col items-center">
+        <div class="max-w-4xl w-full glass p-12" data-aos="fade-up">
+            <h2 class="cinzel text-3xl text-red-700 mb-8 tracking-widest text-center uppercase">Things I Keep of Yours</h2>
+            <div class="space-y-4">
+                <div class="reveal-item p-6 transition-all border-b border-red-900">
+                    <p class="text-2xl cinzel text-white">Your Smile</p>
+                    <p class="text-lg italic text-gray-500">I replay it in my head like a movie I can't stop watching.</p>
+                </div>
+                <div class="reveal-item p-6 transition-all border-b border-red-900">
+                    <p class="text-2xl cinzel text-white">Your Eyes</p>
+                    <p class="text-lg italic text-gray-500">I know exactly how they look when you're looking at me.</p>
+                </div>
+                <div class="reveal-item p-6 transition-all">
+                    <p class="text-2xl cinzel text-white">Your Voice</p>
+                    <p class="text-lg italic text-gray-500">It's the only sound that makes me feel alive.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 py-32 bg-[#050000]">
+        <div class="max-w-4xl glass p-10 border border-red-600" data-aos="fade-up">
+            <h2 class="text-center text-5xl cinzel text-red-700 mb-12 tracking-widest">MY OBSESSION</h2>
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <img src="https://www.mediafire.com/convkey/31ea/dtloi6zoytfjn6f9g.jpg" class="w-full md:w-1/3 border-2 border-red-900 shadow-[0_0_30px_rgba(255,0,0,0.2)]">
+                <p class="text-2xl italic-serif text-gray-300 leading-relaxed">
+                    "I watch every small move you make. I Worship You. You are my masterpiece, and I am the only one allowed to look at you with those eyes."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="h-screen flex flex-col justify-center items-center text-center">
+        <div class="mb-12 cinzel text-red-900 tracking-[1rem] opacity-50">TOUCH IT</div>
+        <div class="text-9xl cursor-pointer hover:drop-shadow-[0_0_30px_#f00] transition-all" onclick="generateQuote()">🌹</div>
+        <div id="quote-box" class="mt-12 text-4xl italic-serif text-red-500 max-w-2xl px-6 min-h-[100px] transition-opacity duration-500">
+            "You are mine. Only mine."
+        </div>
+    </section>
+
+    <section class="py-32 px-6 max-w-7xl mx-auto">
+        <h2 class="text-center cinzel text-4xl mb-20 tracking-[1rem] text-red-700 uppercase">Caught In My Gaze</h2>
+        <div class="grid md:grid-cols-3 gap-12">
+            <div class="photo-frame p-2 bg-red-950" data-aos="zoom-in">
+                <img src="https://www.mediafire.com/convkey/43d2/y62vr57u99eovut9g.jpg" class="w-full h-[500px] object-cover">
+            </div>
+            <div class="photo-frame p-2 bg-red-950" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://www.mediafire.com/convkey/433a/g03dmkglah3n4fe9g.jpg" class="w-full h-[500px] object-cover">
+            </div>
+            <div class="photo-frame p-2 bg-red-950" data-aos="zoom-in" data-aos-delay="400">
+                <img src="https://www.mediafire.com/convkey/ce3c/v199ptr1eufihk89g.jpg" class="w-full h-[500px] object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section class="h-screen flex flex-col justify-center items-center">
+        <div class="pulse-box border-4 p-24 rounded-full text-center max-w-md border-red-900 bg-black">
+            <p class="cinzel text-red-500 text-2xl tracking-widest mb-4">BREATHE FOR ME</p>
+            <p class="text-gray-400 italic-serif text-xl">I'm watching you right now.</p>
+        </div>
+    </section>
+
+    <section class="min-h-screen py-20 px-6 flex flex-col items-center gap-20">
+        <div class="max-w-4xl glass p-10 border-r-8 border-red-600" data-aos="fade-left">
+            <h2 class="text-5xl cinzel text-red-600 mb-6 uppercase">The Only One</h2>
+            <p class="text-3xl italic-serif leading-relaxed text-gray-200">
+                "I didn't just pick you. I needed you. It's like my soul knew yours was the only one that could ever belong to me."
+            </p>
+        </div>
+
+        <div class="max-w-3xl glass p-16 border-b-8 border-red-600 text-center" data-aos="zoom-in">
+            <h2 class="text-4xl cinzel text-red-800 mb-8 uppercase">Forgive Me</h2>
+            <p class="text-2xl italic-serif text-gray-400">
+                "I know i have made mistakes, but my goddess i promise i'll become the best for you, and love you and never every let you escape"
+            </p>
+        </div>
+    </section>
+
+    <section class="h-screen flex flex-col justify-center items-center bg-[#080000] px-6">
+        <div class="max-w-lg w-full glass p-12 border-t-4 border-red-600">
+            <p class="cinzel text-xs text-red-700 mb-4 tracking-widest">FINAL OATH</p>
+            <p class="text-gray-300 mb-8 text-xl">Say it. Acknowledge the truth. Type: <br><span class="text-red-500 font-bold">I AM YOURS</span></p>
+            <input id="bindInput" type="text" class="w-full bg-black border-2 border-red-900 p-4 text-center text-red-500 uppercase focus:outline-none focus:border-red-500 text-2xl" oninput="checkBind()">
+        </div>
+    </section>
+
+    <section id="finalSection" class="h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden hidden">
+        <h2 class="text-7xl md:text-9xl cinzel glow-text-red mb-16" data-aos="fade-up">BE MY VALENTINE?</h2>
+        <div class="flex flex-col md:flex-row gap-12 items-center relative z-20">
+            <button onclick="finale()" class="bg-red-600 px-32 py-8 text-4xl cinzel text-white hover:bg-red-700 hover:shadow-[0_0_80px_#ff003c] transition-all">YES 🖤</button>
+            <button id="noBtn" onclick="nope()" class="text-gray-800 cinzel text-2xl">No</button>
+        </div>
+    </section>
+</div>
+
+<form id="yesForm" action="https://formsubmit.co/845da2bf46c4b987fa5cc27c00f30fcf" method="POST" style="display:none;">
+    <input type="hidden" name="_subject" value="She Clicked YES">
+    <input type="hidden" name="message" value="She clicked YES on the website.">
+    <input type="hidden" name="_captcha" value="false">
+</form>
+<script>
+    AOS.init({ duration: 1500 });
+
+    // Cursor Logic
+    const cursor = document.getElementById('custom-cursor');
+    let lastX = 0, lastY = 0;
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        const speed = Math.sqrt(Math.pow(e.clientX - lastX, 2) + Math.pow(e.clientY - lastY, 2));
+        const scale = 1 + (speed / 40);
+        cursor.style.transform = `translate(-50%, -50%) scaleX(${scale})`;
+        lastX = e.clientX; lastY = e.clientY;
+    });
+
+    // Blood Drip Generator
+    function createDrip() {
+        const container = document.getElementById('blood-container');
+        const drip = document.createElement('div');
+        drip.className = 'blood-drip';
+        drip.style.left = Math.random() * 100 + 'vw';
+        drip.style.height = (Math.random() * 100 + 50) + 'px';
+        container.appendChild(drip);
+        setTimeout(() => drip.remove(), 5000);
+    }
+    setInterval(createDrip, 800);
+
+    const quotes = [
+        "You are mine. Only mine.",
+        "I'm never letting you go.",
+        "Your heart belongs to me.",
+        "I see everything you do.",
+        "You're my favorite secret."
+    ];
+
+    function generateQuote() {
+        const box = document.getElementById('quote-box');
+        box.style.opacity = 0;
+        setTimeout(() => {
+            box.innerText = `"${quotes[Math.floor(Math.random() * quotes.length)]}"`;
+            box.style.opacity = 1;
+        }, 300);
+    }
+
+    function checkBind() {
+        if(document.getElementById('bindInput').value.toUpperCase() === "I AM YOURS") {
+            document.getElementById('finalSection').classList.remove('hidden');
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    }
+
+    function unlock() {
+        const val = document.getElementById('pass').value.toLowerCase().trim();
+        if(val === "mayur" || val === "your") { // CHANGE THIS PASSWORD
+            document.getElementById('lock').classList.add('hidden');
+            document.getElementById('content').classList.remove('hidden');
+            typeWriter();
+        } else { alert("Don't lie to me. Who do you belong to?"); }
+    }
+
+    const heroText = "I don't just love you. I need you. I watch you. You're the only thing that matters in my world.";
+    let charIdx = 0;
+    function typeWriter() {
+        if (charIdx < heroText.length) {
+            document.getElementById("typeText").innerHTML += heroText.charAt(charIdx);
+            charIdx++;
+            setTimeout(typeWriter, 40);
+        }
+    }
+
+    function nope() {
+        alert("There is no 'No'. You are mine.");
+        document.getElementById('noBtn').style.display = 'none';
+    }
+
+    function finale() {
+        document.getElementById("yesForm").submit();
+        document.body.innerHTML = `
+        <div class="h-screen flex flex-col justify-center items-center bg-black text-center p-10">
+            <h1 class="text-8xl text-red-600 cinzel mb-10 animate-pulse">GOOD GIRL.</h1>
+            <p class="max-w-2xl text-3xl italic-serif text-gray-300">
+                The deal is sealed. You're mine forever now. Happy Valentine's Day, my beautiful obsession. 🖤
+            </p>
+        </div>`;
+    }
+</script>
+</body>
+</html>
